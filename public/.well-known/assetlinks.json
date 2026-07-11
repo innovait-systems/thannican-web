@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.innovait.thannican",
+      "sha256_cert_fingerprints": [
+        "85:D6:55:20:42:78:61:A9:62:6B:92:89:5A:17:FE:98:2D:0E:FF:B3:D2:8F:28:D1:A2:CC:88:FD:8B:32:BF:44",
+        "F6:C4:B5:86:3C:46:C0:CC:EE:B1:42:50:34:4E:C2:EA:9C:3B:31:36:A6:EF:E0:9B:F2:D2:F5:DF:F6:DA:F4:47"
+      ]
+    }
+  }
+]
