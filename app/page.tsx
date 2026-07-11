@@ -204,47 +204,28 @@ function Hero() {
         </div>
 
         <div className="relative mx-auto">
-          <PhoneMock />
+          <PhoneMock src="/screenshots/hero.png" alt="ThanniCan vendor product catalogue" />
         </div>
       </div>
     </section>
   );
 }
 
-function PhoneMock() {
+function PhoneMock({ src, alt }: { src: string; alt: string }) {
   return (
     <div className="relative w-[280px]">
       <div className="absolute -inset-6 -z-10 rounded-[3rem] bg-brand-200/40 blur-2xl" />
-      <div className="rounded-[2.5rem] border border-ink/10 bg-white p-3 shadow-2xl shadow-brand-900/10">
-        <div className="overflow-hidden rounded-[2rem] bg-brand-50">
-          <div className="flex items-center gap-3 bg-brand-500 px-5 py-6 text-white">
-            <Image src="/logo.png" alt="" width={40} height={40} className="h-10 w-10 rounded-xl" />
-            <div>
-              <p className="text-sm font-bold leading-tight">ThanniCan</p>
-              <p className="text-xs text-brand-100">Today&apos;s deliveries</p>
-            </div>
-          </div>
-          <div className="space-y-3 p-4">
-            {[
-              { name: "Sharma Residence", qty: "2 cans", tag: "On the way" },
-              { name: "Green Office Park", qty: "6 cans", tag: "Delivered" },
-              { name: "Anand Apartments", qty: "3 cans", tag: "Pending" },
-            ].map((row) => (
-              <div key={row.name} className="rounded-2xl border border-ink/5 bg-white p-3 shadow-sm">
-                <div className="flex items-center justify-between">
-                  <p className="text-sm font-semibold text-ink">{row.name}</p>
-                  <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-semibold text-brand-700">
-                    {row.tag}
-                  </span>
-                </div>
-                <p className="mt-1 text-xs text-ink-soft">{row.qty} · ₹ khata updated</p>
-              </div>
-            ))}
-            <div className="flex items-center justify-between rounded-2xl bg-ink px-4 py-3 text-white">
-              <span className="text-xs">Collected today</span>
-              <span className="text-sm font-bold">₹ 4,250</span>
-            </div>
-          </div>
+      <div className="rounded-[2.5rem] border border-ink/10 bg-ink p-2 shadow-2xl shadow-brand-900/10">
+        {/* aspect trims the phone's bottom system-nav bar; object-top keeps the app header */}
+        <div className="overflow-hidden rounded-[2rem] bg-ink" style={{ aspectRatio: "1220 / 2560" }}>
+          <Image
+            src={src}
+            alt={alt}
+            width={1220}
+            height={2712}
+            className="w-full object-cover object-top"
+            priority
+          />
         </div>
       </div>
     </div>
@@ -290,6 +271,8 @@ function Audience({
   title,
   sub,
   points,
+  image,
+  imageAlt,
   flip = false,
 }: {
   id: string;
@@ -297,6 +280,8 @@ function Audience({
   title: string;
   sub: string;
   points: string[];
+  image: string;
+  imageAlt: string;
   flip?: boolean;
 }) {
   return (
@@ -316,7 +301,7 @@ function Audience({
           </ul>
         </div>
         <div className={`flex justify-center ${flip ? "lg:order-1" : ""}`}>
-          <PhoneMock />
+          <PhoneMock src={image} alt={imageAlt} />
         </div>
       </div>
     </section>
@@ -404,6 +389,8 @@ export default function Home() {
         title="Your entire delivery business, organised"
         sub="Stop juggling notebooks and WhatsApp. Run orders, deliveries, khata and payments from one place."
         points={vendorPoints}
+        image="/screenshots/vendors.png"
+        imageAlt="ThanniCan vendor inventory and stock management"
       />
       <Audience
         id="customers"
@@ -411,6 +398,8 @@ export default function Home() {
         title="Never run out of drinking water"
         sub="Order from a trusted local supplier, subscribe for regular delivery, and keep your account tidy."
         points={customerPoints}
+        image="/screenshots/customers.png"
+        imageAlt="ThanniCan customer home with water-can orders"
         flip
       />
       <HowItWorks />
