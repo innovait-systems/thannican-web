@@ -1,26 +1,45 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Brand: water aqua */
+  --color-brand-50: #eefaff;
+  --color-brand-100: #d6f3ff;
+  --color-brand-200: #b0e9ff;
+  --color-brand-300: #79dcff;
+  --color-brand-400: #38c8f5;
+  --color-brand-500: #12b5d6;
+  --color-brand-600: #0e93b3;
+  --color-brand-700: #127690;
+  --color-brand-800: #186176;
+  --color-brand-900: #194f63;
+
+  /* Ink (near-black) + red accent from the logo */
+  --color-ink: #0a1626;
+  --color-ink-soft: #33465e;
+  --color-accent: #e23744;
+
+  --font-sans: var(--font-inter);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-brand-200);
+  color: var(--color-ink);
+}
+
+/* Subtle water-tinted section background used across the page */
+.bg-water {
+  background:
+    radial-gradient(60rem 40rem at 80% -10%, var(--color-brand-50), transparent 60%),
+    radial-gradient(50rem 30rem at 0% 10%, #f6feff, transparent 55%);
 }
