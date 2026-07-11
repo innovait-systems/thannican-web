@@ -9,9 +9,8 @@ export const site = {
     "ThanniCan is the all-in-one app for water-can delivery businesses and their customers — daily and recurring orders, delivery routes, digital khata, invoices and payments, in your language.",
   company: "Innovait Systems",
 
-  // TODO: confirm these two — used across metadata, footer and legal pages.
-  url: "https://thannican.com",
-  supportEmail: "support@innovait-systems.com",
+  url: "https://thannican.innovait-systems.com",
+  supportEmail: "thannican@innovait-systems.com",
 
   // Android app (Google Play). Package is fixed by the published app.
   androidPackage: "com.innovait.thannican",
